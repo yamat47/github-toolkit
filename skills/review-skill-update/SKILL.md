@@ -73,6 +73,8 @@ For each rule change and each `description` change:
 
 Then read `gh pr checks <n>`: which checks ran and what they exercise. CI rarely reads installed skills, so a green run says nothing about them unless a check validates skill files; say so in the report.
 
+Check whether merging applies infrastructure: a workflow that runs `terraform apply`, or another tool's equivalent, on a push to the default branch. Such a merge carries out whatever the plan lists, although a skill update changes none of it. Find where CI leaves the plan it made for the PR (a comment on the PR, the job summary, the job log) and read the result for each stack: no changes, changes, failed, or no plan for this head. A pull request opened with the workflow's own `GITHUB_TOKEN` starts no workflow, so it often has no plan at all.
+
 ## Step 6: Verdict
 
 Four verdicts, each meaning one thing:
@@ -89,6 +91,7 @@ Default policy for the cases the definitions leave open, which the repository's 
 1. A `Not applicable` rule is not a conflict. A skill none of whose rules apply is a follow-up to uninstall it, not a reason to hold.
 2. A new or changed file that runs code in a skill its source repository wrote itself is `Merge after` a person reads the file, and the check names the file.
 3. A skill whose old frontmatter has `github-pinned` moved only because the run passed `unpin`, and the update drops the pin. It is `Merge after` confirming the pin is no longer wanted.
+4. Where merging applies infrastructure, a plan that lists changes, a plan that failed, and a head with no plan are each `Hold` for every skill in the PR: the apply after the merge makes whatever drift the default branch carries, and nobody has seen it. The report names the stack and the resources the plan would change, or says that no plan ran.
 ## Output
 
 Print the report in this fixed format. The headings never change, so other tools can split the report by heading; a section with nothing to say contains the single line `None.` When the PR updates more than one skill, print `# Skill update review: <PR title>` once, then one block per skill starting at its own `# Skill update review:` heading, in the order the PR body lists them. The first line under `## Verdict` starts with exactly one of `Merge`, `Merge after <check>`, `Hold`, or `Insufficient signal`, followed by a period; tools read it. Write the sentences in the language the repository uses for pull requests and keep the headings in English.
@@ -123,6 +126,7 @@ Print the report in this fixed format. The headings never change, so other tools
 - Source: <repository and path unchanged or changed; tree SHA and file blobs match the source at the new ref, or which differ>.
 - License: <unchanged, or old to new>.
 - CI: <checks that ran and their result; what they exercise>.
+- Plan: <only where merging applies infrastructure: each stack's result for this head, or that no plan ran>.
 
 ## Follow-ups
 
