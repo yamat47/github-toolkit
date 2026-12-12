@@ -5,7 +5,7 @@ description: >-
   whenever the pin here moves (Dependabot keeps it on the latest release).
 author: yamat47
 
-# Inputs mirror zizmorcore/zizmor-action v0.7 exactly (names, defaults,
+# Inputs mirror zizmorcore/zizmor-action v0.9 exactly (names, defaults,
 # descriptions abridged). See https://github.com/zizmorcore/zizmor-action.
 # A composite action silently drops inputs it does not declare, so every
 # upstream input is listed even when this repository never uses it.
@@ -16,6 +16,9 @@ inputs:
   collect:
     description: "Collection mode: all, default, workflows, actions, or dependabot."
     default: default
+  strict-collection:
+    description: Fail when zizmor cannot parse a collected input. false warns and skips it (zizmor 1.7.0 and later).
+    default: "false"
   online-audits:
     description: Whether to run online audits.
     default: "true"
@@ -27,7 +30,7 @@ inputs:
   min-confidence:
     description: "Minimum confidence to report: unknown, low, medium, or high."
   version:
-    description: Exact X.Y.Z version of zizmor, or latest (the newest release this action knows about).
+    description: Exact version of zizmor, latest (the newest stable release this action knows about), or prerelease.
     default: latest
   token:
     description: GitHub API token for online audits.
@@ -60,6 +63,7 @@ runs:
       with:
         inputs: ${{ inputs.inputs }}
         collect: ${{ inputs.collect }}
+        strict-collection: ${{ inputs.strict-collection }}
         online-audits: ${{ inputs.online-audits }}
         persona: ${{ inputs.persona }}
         min-severity: ${{ inputs.min-severity }}
