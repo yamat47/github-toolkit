@@ -101,4 +101,7 @@ runs:
         submodules: ${{ inputs.submodules }}
         set-safe-directory: ${{ inputs.set-safe-directory }}
         github-server-url: ${{ inputs.github-server-url }}
-        allow-unsafe-pr-checkout: ${{ inputs.allow-unsafe-pr-checkout }}
+        # The wrapper passes the input through unchanged, with the same
+        # default (false) as upstream; whether a caller may check out a fork's
+        # pull request is judged in the caller's workflow, not here.
+        allow-unsafe-pr-checkout: ${{ inputs.allow-unsafe-pr-checkout }} # zizmor: ignore[unsafe-checkout]
