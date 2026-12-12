@@ -102,7 +102,7 @@ Thin wrappers pin one upstream action to a full commit SHA and mirror its inputs
 
 | Action | Wraps | Notes |
 |---|---|---|
-| [`actions/checkout`](actions/checkout) | [actions/checkout](https://github.com/actions/checkout) | Same inputs and outputs as upstream. |
+| [`actions/checkout`](actions/checkout) | [actions/checkout](https://github.com/actions/checkout) | Same inputs and outputs as upstream, minus `allow-unsafe-pr-checkout`: a workflow that checks out a fork's pull request under `pull_request_target` or `workflow_run` calls `actions/checkout` directly, where zizmor reports it. |
 | [`actions/setup-ruby`](actions/setup-ruby) | [ruby/setup-ruby](https://github.com/ruby/setup-ruby) | Same inputs and outputs as upstream. |
 | [`actions/setup-node`](actions/setup-node) | [actions/setup-node](https://github.com/actions/setup-node) | Same inputs and outputs as upstream. |
 | [`actions/setup-pnpm`](actions/setup-pnpm) | [pnpm/action-setup](https://github.com/pnpm/action-setup) | Same inputs and outputs as upstream. |

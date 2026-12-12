@@ -5,8 +5,13 @@ description: >-
   here moves (Dependabot keeps it on the latest release).
 author: yamat47
 
-# Inputs mirror actions/checkout v7 exactly (names, defaults, descriptions
-# abridged). See https://github.com/actions/checkout for full documentation.
+# Inputs mirror actions/checkout v7 (names, defaults, descriptions abridged),
+# except `allow-unsafe-pr-checkout`, which lets a workflow triggered by
+# pull_request_target or workflow_run check out a fork's pull request. zizmor
+# audits that input only on a step that uses actions/checkout itself, so a
+# caller that set it here would be reported nowhere. A workflow that needs it
+# calls actions/checkout directly. See https://github.com/actions/checkout for
+# full documentation.
 inputs:
   repository:
     description: Repository name with owner. For example, actions/checkout
@@ -61,11 +66,6 @@ inputs:
     default: "true"
   github-server-url:
     description: The base URL for the GitHub instance to clone from. Defaults to the current instance.
-  allow-unsafe-pr-checkout:
-    description: >-
-      Required to check out fork pull request code from a workflow triggered by
-      pull_request_target or workflow_run. Review https://gh.io/securely-using-pull_request_target first.
-    default: "false"
 
 outputs:
   ref:
@@ -101,7 +101,3 @@ runs:
         submodules: ${{ inputs.submodules }}
         set-safe-directory: ${{ inputs.set-safe-directory }}
         github-server-url: ${{ inputs.github-server-url }}
-        # The wrapper passes the input through unchanged, with the same
-        # default (false) as upstream; whether a caller may check out a fork's
-        # pull request is judged in the caller's workflow, not here.
-        allow-unsafe-pr-checkout: ${{ inputs.allow-unsafe-pr-checkout }} # zizmor: ignore[unsafe-checkout]
