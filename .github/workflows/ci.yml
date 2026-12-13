@@ -120,7 +120,7 @@ jobs:
           BIN_DEST: ${{ steps.pnpm.outputs.bin_dest }}
         run: |
           set -eux
-          test "$(pnpm --version)" = "12.4.1"
+          test "$(pnpm --version)" = "12.27.0"
           test -x "$BIN_DEST/pnpm"
 
   test-cache-action:
