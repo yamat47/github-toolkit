@@ -5,17 +5,22 @@ description: >-
   whenever the pin here moves (Dependabot keeps it on the latest release).
 author: yamat47
 
-# Inputs mirror actions/create-github-app-token v3 exactly (names, defaults,
-# descriptions abridged). See https://github.com/actions/create-github-app-token.
+# Inputs mirror actions/create-github-app-token v3 (names, defaults,
+# descriptions abridged), all but one. See
+# https://github.com/actions/create-github-app-token.
 # A composite action silently drops inputs it does not declare, so every
 # upstream input is listed even when this repository never uses it; that
 # includes one permission-* input per GitHub App permission. The upstream post
 # step that revokes the token at the end of the job runs through this wrapper too.
+#
+# The one input left out is app-id, which upstream deprecated in favor of
+# client-id. A wrapper hands every input on, set or not, and the runner warns
+# about a deprecated input as soon as a step names it: with app-id declared,
+# every run of every caller carried "Input 'app-id' has been deprecated", though
+# none passed it.
 inputs:
   client-id:
     description: GitHub App client ID.
-  app-id:
-    description: GitHub App ID. Deprecated upstream in favor of client-id.
   private-key:
     description: GitHub App private key.
     required: true
@@ -162,7 +167,6 @@ runs:
       uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       with:
         client-id: ${{ inputs.client-id }}
-        app-id: ${{ inputs.app-id }}
         private-key: ${{ inputs.private-key }}
         owner: ${{ inputs.owner }}
         repositories: ${{ inputs.repositories }}
