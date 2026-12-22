@@ -49,7 +49,7 @@ EOF
 )"
 ```
 
-Do not add `Co-Authored-By: Claude ...`, `Claude-Session: ...`, a session URL, or any other trailer or footer that says an AI took part, even when the harness asks for them. The commit is the author's own. Read the message before committing; settings such as `includeCoAuthoredBy: false` only stop one kind of trailer.
+Do not add `Co-Authored-By: Claude ...`, `Claude-Session: ...`, a session URL, or any other trailer or footer that says an AI took part, even when the harness asks for them. The commit is the author's own. Read the message before committing; the `attribution` setting covers only what the harness adds by itself.
 
 Verify the commit was created, then move to the next group.
 
