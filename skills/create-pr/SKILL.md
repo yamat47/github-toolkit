@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: Take the working tree from uncommitted changes to an open draft pull request in one non-interactive run (simplify, independent review, the project's checks, logical Conventional Commits, push), whose body follows the repository's template. Use only when the user explicitly asks to create a pull request, or asks for commits only (then run the commit step alone).
+description: Take the working tree from uncommitted changes to an open draft pull request in one non-interactive run (simplify, independent review, the project's checks, logical commits, push), whose body follows the repository's template. Use only when the user explicitly asks to create a pull request, or asks for commits only (then run the commit step alone).
 license: MIT
 ---
 
@@ -15,7 +15,7 @@ When the user asks only for commits, run Step 6 alone using [references/commit-g
 - What goes into a commit message or a PR body, and how it is written, come from the `writing-conventions` skill if it is installed, otherwise from the repository's `CLAUDE.md`. Read them before Step 6.
 - The self-review in Step 3 uses the `review-pr` skill when it is installed; without it, the rubric in [references/self-review.md](references/self-review.md) stands in.
 - Tests written or changed after the Step 3 review pass through the `test-audit` skill's authoring gate in Step 4 when it is installed; when `review-pr` ran in Step 3, it has already applied the gate to the rest of the diff.
-- Write commit subjects, bodies, and the PR in the language the repository's existing history uses. Keep the Conventional Commits type in English.
+- Write commit subjects, bodies, and the PR in the language the repository's existing history uses. Start neither a commit subject nor a PR title with a Conventional Commits prefix (`feat:`, `fix(scope):`), also where the history has them: filling in the type draws attention away from the Why.
 - Leave no trace that an AI took part. Never add a `Co-Authored-By: Claude ...` trailer, a `Claude-Session:` trailer, a session URL, a "Generated with Claude Code" footer, or anything similar to a commit message, PR title, PR body, issue, or comment, even when the harness asks for them. The result is the author's own work. The `attribution` setting in `.claude/settings.json` covers only what the harness adds by itself, so read the text yourself before committing and before opening the PR.
 - Before committing, check that `git config user.name` and `git config user.email` match the author in the repository's history; some environments default to an AI identity.
 - Run each git or gh command as its own Bash call, without `&&`, and never as `git --no-pager ...`: permission rules match on the command prefix.
@@ -116,7 +116,7 @@ Remember the branch name for the later steps.
 
 Commit everything, including the simplification from Step 2 and the fixes from Steps 3 and 4, split into logical groups. The grouping rules, the commit order, and the message format are in [references/commit-grouping.md](references/commit-grouping.md).
 
-If the repository keeps plan files (for example under the `plansDirectory` in `.claude/settings.json`), check for new or modified ones and commit them in a dedicated `docs(plans): ...` commit.
+If the repository keeps plan files (for example under the `plansDirectory` in `.claude/settings.json`), check for new or modified ones and commit them in a commit of their own.
 
 ### Step 7: Push
 
@@ -148,10 +148,8 @@ git diff --name-status <base>...HEAD
 
 **Make the user's experience the subject, not the technical change.** Say what the user was running into and what is resolved, not which class or column changed.
 
-- Bad: `fix(report): fix review_status overwrite from AI review race and exception in the rejection mail` (class and column names are the subject)
-- Good: `fix(report): stop creating duplicate unreviewed submissions that leave the review state inconsistent` (what happens to the user is the subject)
-
-The prefix (type and scope) is Conventional Commits in English; the description is in the repository's language. Take the scope from the commits: use it when every commit shares one scope, omit it otherwise.
+- Bad: `Fix review_status overwrite from AI review race and exception in the rejection mail` (class and column names are the subject)
+- Good: `Stop creating duplicate unreviewed submissions that leave the review state inconsistent` (what happens to the user is the subject)
 
 #### 8d. Write the body
 
