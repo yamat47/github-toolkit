@@ -12,11 +12,11 @@ Three references, read the one you need:
 - [references/writing-style.md](references/writing-style.md) sets the **prose style**: sentence shape, expressions to avoid, and structure.
 - [references/code-comments.md](references/code-comments.md) details **code comments**: what a comment must add and must not contain, TODO and FIXME, form, links, and what belongs in a runbook, lint config, or schema instead.
 
-Formats such as Conventional Commits prefixes or a PR template are owned by the repository or by the skill that writes the text; this skill only governs what is said and how.
+Formats such as a PR template are owned by the repository or by the skill that writes the text; this skill only governs what is said and how.
 
 ## Language
 
-Write in the language the repository already uses for the artifact in question. A repository whose commit history is in Japanese gets Japanese commit messages, with the Conventional Commits type kept in English. The style rules apply to every language; the Japanese-specific ones are marked as such in the references.
+Write in the language the repository already uses for the artifact in question. A repository whose commit history is in Japanese gets Japanese commit messages. The style rules apply to every language; the Japanese-specific ones are marked as such in the references.
 
 ## Quick checklist
 
