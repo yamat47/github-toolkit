@@ -1,6 +1,6 @@
 ---
 name: review-feedback
-description: Write the review comments a human reviewer would post on a code pull request, in that reviewer's stance. Reads the diff before the description, turns what the author has to justify into questions, checks where logic was placed and which way dependencies point, naming, and the prose of comments and the PR body, marks each comment as a question, a request, or a nit, says what can wait, and keeps praise separate. review-pr verifies the change; this skill decides what to say to the author, and runs review-pr after its own reading when it is installed. Reads the reviewer's own past comments from .claude/review-feedback/examples.md when that file exists. Use whenever the user wants comments they can post, feedback for the author of a PR, "what would I say about this PR", or a review in their own voice; also after review-pr when the user asks for comments rather than a report. Code pull requests only.
+description: Write the review comments a human reviewer would post on a code pull request, in that reviewer's stance, each marked as a question, a request, or a nit. review-pr verifies the change; this skill decides what to say to the author, and runs review-pr itself when it is installed. Use whenever the user wants comments they can post, feedback for the author of a PR, "what would I say about this PR", or a review in their own voice; also after review-pr when the user asks for comments rather than a report. Code pull requests only.
 license: MIT
 ---
 
